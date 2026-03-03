@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .gender {
+            width: auto;
+            margin-right: 10px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Registration Form</h2>
+
+    <!-- IMPORTANT: Added name attribute -->
+    <form name="submit-to-google-sheet">
+        <label>Full Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Gender:</label><br>
+        <input type="radio" name="gender" value="Male" class="gender" required> Male
+        <input type="radio" name="gender" value="Female" class="gender"> Female
+        <input type="radio" name="gender" value="Other" class="gender"> Other
+        <br><br>
+
+        <label>Address:</label>
+        <textarea name="address" rows="3" required></textarea>
+
+        <label>Phone Number:</label>
+        <input type="tel" name="phone" required>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<!-- SweetAlert CDN -->
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbx5jOSIXN7ty91R-N3uw8RJ933mshxOcMtSI06mYAGm-4UhhmoCRvJdj5b0abOZsuHV/exec";
+const form = document.forms["submit-to-google-sheet"];
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    fetch(scriptURL, {
+        method: "POST",
+        body: new FormData(form)
+    })
+    .then(() => {
+        swal("Success!", "Submitted Successfully!", "success");
+        form.reset();
+    })
+    .catch(() => {
+        swal("Error!", "Something went wrong!", "error");
+    });
+});
+</script>
+
+</body>
+</html>
